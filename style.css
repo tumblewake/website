@@ -1,37 +1,35 @@
 /* TumbleWake Games - site styles.
-   One file, system fonts only, no external requests. */
+   One file, system fonts only, no external requests.
+   28 Nov 2026: calmer look, checked against unslop by Damir Sokolovsky
+   (@heydamir, CC BY 4.0): one solid band, gold only on the App Store
+   button, hairlines instead of glows, small radii, sentence-case labels,
+   spacing on a 4px grid, no bouncing. */
 
 /* ---------- Colour and type tokens ---------- */
 
 :root {
   color-scheme: light dark;
 
-  --bg: #fff7ec;
+  --bg: #fbf7f0;
   --surface: #ffffff;
-  --surface-alt: #ffefd9;
+  --surface-alt: #f4eee4;
   --ink: #1d1a3a;
-  --ink-soft: #4b4668;
-  --line: #f0d9ba;
+  --ink-soft: #55516e;
+  --line: rgba(29, 26, 58, 0.1);
+  --line-strong: rgba(29, 26, 58, 0.18);
   --link: #b4440e;
   --link-hover: #7f2c04;
   --gold: #ffc629;
-  --gold-edge: #c28400;
-  --gold-text: #8a5a00;
+  --gold-hover: #f5b800;
   --focus: #1d1a3a;
-  --panel: #1f2366;
-  --panel-soft: #2b3080;
+  --band: #1f2366;
   --on-dark: #fff6ea;
-  --on-dark-soft: #dcd6f3;
-  --on-dark-gold: #ffd24d;
+  --on-dark-soft: #d6d3ef;
   --footer: #1f2366;
-  --band-1: #c2410c;
-  --band-2: #be185d;
-  --band-3: #5b21b6;
 
-  --shadow: 0 14px 34px rgba(92, 45, 10, 0.14);
-  --shadow-sm: 0 4px 14px rgba(92, 45, 10, 0.09);
-  --radius: 22px;
-  --radius-sm: 14px;
+  --radius: 14px;
+  --radius-sm: 10px;
+  --radius-xs: 6px;
 
   --font-display: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", system-ui, -apple-system,
     "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -43,24 +41,18 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #13113a;
-    --surface: #1d1b4d;
-    --surface-alt: #29266a;
-    --ink: #fff4e6;
-    --ink-soft: #d3cdea;
-    --line: #36337c;
+    --bg: #13122b;
+    --surface: #1c1b3a;
+    --surface-alt: #232246;
+    --ink: #f6f1ea;
+    --ink-soft: #c3bfdb;
+    --line: rgba(255, 255, 255, 0.1);
+    --line-strong: rgba(255, 255, 255, 0.18);
     --link: #ffc94d;
     --link-hover: #ffe39a;
-    --gold-text: #ffd24d;
     --focus: #ffd24d;
-    --panel: #232873;
-    --panel-soft: #2e3490;
-    --footer: #0c0b27;
-    --band-1: #a8360a;
-    --band-2: #a3154f;
-    --band-3: #461a8f;
-    --shadow: 0 14px 34px rgba(0, 0, 0, 0.4);
-    --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.3);
+    --band: #1a1d55;
+    --footer: #0e0d24;
   }
 }
 
@@ -101,26 +93,23 @@ a:hover { color: var(--link-hover); }
 :focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 3px;
-  border-radius: 6px;
+  border-radius: 4px;
 }
-/* The ring must stand out from whatever it sits on: white on the warm band
-   and the navy footer, navy on the gold callouts. */
 .band :focus-visible,
 .site-footer :focus-visible,
 .skip:focus-visible { outline-color: #fff; }
-.callout :focus-visible { outline-color: #1d1a3a; }
 
 h1, h2, h3 {
   font-family: var(--font-display);
-  font-weight: 800;
-  line-height: 1.12;
-  letter-spacing: -0.01em;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0;
   margin: 0 0 0.5em;
   text-wrap: balance;
 }
-h1 { font-size: clamp(2.3rem, 6.2vw, 3.9rem); }
-h2 { font-size: clamp(1.7rem, 3.8vw, 2.5rem); }
-h3 { font-size: 1.25rem; font-weight: 700; }
+h1 { font-size: clamp(2.2rem, 5.6vw, 3.4rem); }
+h2 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); }
+h3 { font-size: 1.2rem; }
 
 p { margin: 0 0 1em; }
 p:last-child { margin-bottom: 0; }
@@ -142,50 +131,24 @@ li + li { margin-top: 0.35em; }
   left: 12px;
   top: -80px;
   z-index: 20;
-  padding: 10px 18px;
-  border-radius: 999px;
-  background: var(--gold);
+  padding: 8px 16px;
+  border-radius: var(--radius-xs);
+  background: #fff;
   color: #1d1a3a;
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: none;
 }
 .skip:focus { top: 12px; color: #1d1a3a; }
 
-/* ---------- The warm band at the top of every page ---------- */
+/* ---------- The band at the top of every page: one solid colour ---------- */
 
 .band {
-  position: relative;
-  overflow: hidden;
   color: #fff;
-  background:
-    repeating-conic-gradient(from -4deg at 50% 125%,
-      rgba(255, 255, 255, 0.075) 0deg 5deg,
-      rgba(255, 255, 255, 0) 5deg 10deg),
-    linear-gradient(135deg, var(--band-1) 0%, var(--band-2) 52%, var(--band-3) 100%);
-  border-bottom-left-radius: 50% 44px;
-  border-bottom-right-radius: 50% 44px;
-  padding-bottom: 64px;
+  background: var(--band);
+  padding-bottom: 56px;
 }
 
 .band a:not(.btn) { color: #fff; }
-
-/* Confetti flecks, like the game's menu. Decorative only, kept to the
-   edges and the empty strip above the curve so they never sit on text. */
-.band::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(circle, rgba(255, 214, 77, 0.9) 0 3px, transparent 4px) 1.5% 34% / 9px 9px no-repeat,
-    radial-gradient(circle, rgba(255, 255, 255, 0.7) 0 2px, transparent 3px) 2.5% 72% / 7px 7px no-repeat,
-    radial-gradient(circle, rgba(255, 255, 255, 0.75) 0 2px, transparent 3px) 28% 96% / 7px 7px no-repeat,
-    radial-gradient(circle, rgba(255, 214, 77, 0.85) 0 3px, transparent 4px) 62% 97% / 9px 9px no-repeat,
-    radial-gradient(circle, rgba(255, 214, 77, 0.85) 0 3px, transparent 4px) 98.5% 30% / 9px 9px no-repeat,
-    radial-gradient(circle, rgba(255, 255, 255, 0.6) 0 2px, transparent 3px) 97.5% 64% / 7px 7px no-repeat;
-}
-
-.band > * { position: relative; }
 
 /* ---------- Header and navigation ---------- */
 
@@ -194,42 +157,40 @@ li + li { margin-top: 0.35em; }
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 14px 24px;
-  padding-block: 18px 8px;
+  gap: 12px 24px;
+  padding-block: 20px 8px;
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   color: #fff;
   text-decoration: none;
 }
 .band a.brand:hover { color: #fff; }
 
-.brand .mark { width: 44px; height: 44px; flex: none; }
+.brand .mark { width: 40px; height: 40px; flex: none; }
 
 .brand-name {
   font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 1.4rem;
+  font-weight: 600;
+  font-size: 1.35rem;
   line-height: 1;
-  letter-spacing: -0.01em;
 }
 .brand-name small {
   display: block;
-  margin-top: 5px;
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  opacity: 0.92;
+  margin-top: 4px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  opacity: 0.8;
 }
 
 .nav ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  align-items: center;
+  gap: 4px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -238,59 +199,36 @@ li + li { margin-top: 0.35em; }
 
 .band .nav a {
   display: block;
-  padding: 8px 15px;
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  border-radius: 999px;
-  background: rgba(24, 10, 40, 0.22);
-  color: #fff;
-  font-weight: 650;
+  padding: 8px 12px;
+  border-radius: var(--radius-xs);
+  color: var(--on-dark-soft);
+  font-weight: 500;
   font-size: 0.98rem;
   line-height: 1.2;
   text-decoration: none;
 }
-.band .nav a:hover { background: rgba(24, 10, 40, 0.38); }
+.band .nav a:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
 .band .nav a[aria-current="page"] {
-  border-color: var(--gold);
-  background: var(--gold);
-  color: #1d1a3a;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
 }
-
-/* The App Store button at the top right of every page (5 Nov 2026). It wears
-   the gold button look; the current page's pill turns white so the two never
-   look alike. */
-.band .nav a[aria-current="page"] {
-  border-color: #fff;
-  background: #fff;
-  color: #1d1a3a;
-}
+/* The App Store link in the menu: white outline, so the gold stays for the
+   one main button on each page. */
 .band .nav a.nav-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  border-color: var(--gold);
-  background: linear-gradient(#ffd84d, #ffc21a);
-  color: #1d1a3a;
-  font-family: var(--font-display);
-  font-weight: 800;
-  box-shadow: 0 3px 0 var(--gold-edge);
+  margin-left: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  color: #fff;
+  font-weight: 600;
 }
-.band .nav a.nav-cta::before {
-  content: "";
-  width: 0;
-  height: 0;
-  border-style: solid;
-  border-width: 5px 0 5px 8px;
-  border-color: transparent transparent transparent currentColor;
-}
-.band .nav a.nav-cta:hover { background: linear-gradient(#ffe066, #ffc929); transform: translateY(-1px); }
+.band .nav a.nav-cta:hover { background: rgba(255, 255, 255, 0.1); }
 
 @media (max-width: 440px) {
-  .band .nav a { padding: 7px 11px; font-size: 0.92rem; }
+  .band .nav a { padding: 8px; font-size: 0.92rem; }
 }
-/* On a 375px phone the four pills need a few px less to share one row. */
 @media (max-width: 400px) {
-  .nav ul { gap: 4px; }
-  .band .nav a { padding: 6px 9px; font-size: 0.9rem; }
+  .nav ul { gap: 0; }
+  .band .nav a { padding: 4px 8px; font-size: 0.9rem; }
+  .band .nav a.nav-cta { margin-left: 0; }
 }
 
 /* ---------- Hero areas ---------- */
@@ -308,100 +246,94 @@ li + li { margin-top: 0.35em; }
 .page-hero { max-width: 780px; padding-block: 28px 8px; }
 @media (min-width: 900px) { .page-hero { padding-block: 44px 16px; } }
 
+/* A quiet line above a headline: plain text, no pill. */
 .eyebrow {
-  display: inline-block;
-  margin-bottom: 18px;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: rgba(24, 10, 40, 0.3);
-  color: #ffe07a;
-  font-family: var(--font-display);
-  font-size: 0.82rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  display: block;
+  margin-bottom: 12px;
+  color: var(--on-dark-soft);
+  font-size: 1rem;
+  font-weight: 500;
 }
 
-.hl { color: #ffe07a; }
+.hl { color: inherit; }
 
 .lede {
-  font-size: clamp(1.1rem, 2.2vw, 1.28rem);
+  font-size: clamp(1.1rem, 2.2vw, 1.25rem);
   line-height: 1.55;
-  color: rgba(255, 255, 255, 0.95);
+  color: var(--on-dark-soft);
   max-width: 36em;
 }
+.lede strong { color: #fff; font-weight: 600; }
 
-.band .note { color: rgba(255, 255, 255, 0.9); font-size: 0.98rem; }
+.band .note { color: var(--on-dark-soft); font-size: 1rem; }
 
 /* ---------- Buttons ---------- */
 
-.btn-row { display: flex; flex-wrap: wrap; gap: 12px 14px; margin-top: 26px; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 13px 24px;
-  border-radius: 999px;
+  padding: 12px 24px;
+  border-radius: var(--radius-sm);
   font-family: var(--font-display);
   font-size: 1.05rem;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.15;
   text-decoration: none;
-  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+  transition: background-color 0.15s ease-out, border-color 0.15s ease-out;
 }
+.btn:active { transform: scale(0.98); }
 
-.btn-gold {
-  background: linear-gradient(#ffd84d, #ffc21a);
-  color: #1d1a3a;
-  box-shadow: 0 4px 0 var(--gold-edge), 0 10px 22px rgba(40, 10, 20, 0.2);
-}
-.btn-gold:hover { color: #1d1a3a; transform: translateY(-1px); }
-.btn-gold:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--gold-edge); }
+/* The one bright thing on a page: the App Store button. */
+.btn-gold { background: var(--gold); color: #1d1a3a; }
+.btn-gold:hover { background: var(--gold-hover); color: #1d1a3a; }
 
 .btn-ghost {
-  border: 2px solid rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.5);
   color: #fff;
 }
-.btn-ghost:hover { background: rgba(255, 255, 255, 0.15); color: #fff; }
+.btn-ghost:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
 
-.btn-navy {
-  background: #1f2366;
-  color: #fff;
-  box-shadow: 0 4px 0 #0c0e38;
+/* On the light page, the secondary button is a plain outline. */
+main .btn-ghost {
+  border-color: var(--line-strong);
+  color: var(--ink);
 }
-.btn-navy:hover { background: #2b3080; color: #fff; transform: translateY(-1px); }
-.btn-navy:active { transform: translateY(3px); box-shadow: 0 1px 0 #0c0e38; }
+main .btn-ghost:hover { background: var(--surface-alt); color: var(--ink); }
+/* The 404 page keeps its buttons inside the band. */
+.band main .btn-ghost { border-color: rgba(255, 255, 255, 0.5); color: #fff; }
+.band main .btn-ghost:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+
+.btn-navy { background: var(--band); color: #fff; }
+.btn-navy:hover { background: #2b3080; color: #fff; }
 
 /* ---------- Device frame and app icon ---------- */
 
 .device {
   position: relative;
-  padding: 10px;
-  border-radius: 28px;
-  background: #15133d;
-  box-shadow: 0 26px 50px rgba(30, 8, 40, 0.42), inset 0 0 0 2px rgba(255, 255, 255, 0.1);
-  transform: rotate(-2deg);
+  padding: 8px;
+  border-radius: 24px;
+  background: #0f1033;
+  box-shadow: 0 20px 40px rgba(8, 8, 30, 0.35);
 }
-.device > img { border-radius: 19px; }
+.device > img { border-radius: 16px; }
 
 .device .badge-icon {
   position: absolute;
-  right: -6px;
-  bottom: -30px;
-  width: clamp(76px, 20%, 118px);
-  border: 4px solid #fff;
+  right: -8px;
+  bottom: -28px;
+  width: clamp(72px, 20%, 112px);
+  border: 4px solid var(--band);
   border-radius: 24%;
-  box-shadow: 0 12px 26px rgba(30, 8, 40, 0.4);
-  transform: rotate(8deg);
 }
 
 .app-icon {
   width: 100%;
   border-radius: 22.5%;
-  box-shadow: 0 0 0 5px rgba(255, 214, 77, 0.9), 0 0 0 14px rgba(255, 214, 77, 0.22),
-    0 24px 50px rgba(30, 8, 40, 0.45);
+  box-shadow: 0 16px 32px rgba(8, 8, 30, 0.35);
 }
 
 .game-hero {
@@ -410,31 +342,19 @@ li + li { margin-top: 0.35em; }
   align-items: center;
   padding-block: 32px 8px;
 }
-.game-hero .icon-wrap { width: min(220px, 58vw); }
+.game-hero .icon-wrap { width: min(200px, 52vw); }
 @media (min-width: 820px) {
   .game-hero { grid-template-columns: auto 1fr; gap: 56px; padding-block: 52px 20px; }
-  .game-hero .icon-wrap { width: 240px; }
+  .game-hero .icon-wrap { width: 220px; }
 }
 
+/* "Out now for iPhone": a plain line, no pill, no glowing dot. */
 .status {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 16px;
-  padding: 7px 14px;
-  border-radius: 999px;
-  background: rgba(24, 10, 40, 0.3);
-  color: #fff;
-  font-weight: 700;
-  font-size: 0.95rem;
-}
-.status::before {
-  content: "";
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--gold);
-  box-shadow: 0 0 0 3px rgba(255, 214, 77, 0.35);
+  display: block;
+  margin-bottom: 12px;
+  color: var(--on-dark-soft);
+  font-weight: 500;
+  font-size: 1rem;
 }
 
 /* ---------- Sections ---------- */
@@ -446,15 +366,15 @@ li + li { margin-top: 0.35em; }
 .section-head { max-width: 700px; margin-bottom: 32px; }
 .section-head p { color: var(--ink-soft); font-size: 1.12rem; }
 
+/* A small label above a heading: sentence case, normal spacing. */
 .kicker {
   display: block;
-  margin-bottom: 10px;
-  color: var(--gold-text);
-  font-family: var(--font-display);
-  font-size: 0.84rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  margin-bottom: 8px;
+  color: var(--ink-soft);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0;
 }
 
 .muted { color: var(--ink-soft); }
@@ -472,15 +392,14 @@ li + li { margin-top: 0.35em; }
 .shot {
   margin: 0;
   overflow: hidden;
-  border: 4px solid var(--surface);
-  border-radius: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
   background: var(--surface);
-  box-shadow: var(--shadow);
 }
 
 .lift { margin-top: -40px; position: relative; }
 /* Capped so the 1400px picture stays sharp on a Retina desktop. */
-.lift .shot { max-width: 920px; margin-inline: auto; border-width: 6px; }
+.lift .shot { max-width: 920px; margin-inline: auto; box-shadow: 0 16px 32px rgba(8, 8, 30, 0.18); }
 
 .caption {
   margin-top: 12px;
@@ -494,58 +413,44 @@ li + li { margin-top: 0.35em; }
 .cards {
   display: grid;
   gap: 20px;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
 }
 
 .card {
-  padding: 26px;
+  padding: 24px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
-  box-shadow: var(--shadow-sm);
 }
 .card h3 { margin-bottom: 0.4em; }
 
+/* A plain line icon above a card's title: no box behind it. */
 .card-icon {
-  display: grid;
-  place-items: center;
-  width: 52px;
-  height: 52px;
-  margin-bottom: 16px;
-  border-radius: 16px;
-  background: var(--gold);
-  color: #1d1a3a;
-  box-shadow: 0 3px 0 var(--gold-edge);
+  width: 28px;
+  height: 28px;
+  margin-bottom: 12px;
+  color: var(--ink-soft);
 }
 .card-icon svg { width: 28px; height: 28px; }
 
-/* Game-style panels: navy with a gold rim, like the menus in Sumo Arena. */
+/* The three wrestlers: plain cards like the rest. */
 .panel {
   padding: 24px;
-  border: 3px solid var(--gold);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: var(--panel);
-  color: var(--on-dark);
-  box-shadow: 0 6px 0 rgba(20, 16, 60, 0.25);
+  background: var(--surface);
+  color: var(--ink);
 }
-.panel h3 {
-  color: var(--on-dark-gold);
-  font-size: 1.5rem;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-}
+.panel h3 { margin-bottom: 4px; font-size: 1.35rem; }
 .panel .tag {
-  display: inline-block;
+  display: block;
   margin-bottom: 12px;
-  padding: 4px 12px;
-  border-radius: 999px;
-  background: var(--panel-soft);
-  color: var(--on-dark-soft);
-  font-size: 0.88rem;
-  font-weight: 700;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  font-weight: 500;
 }
-.panel p { color: var(--on-dark-soft); }
-.panel strong { color: var(--on-dark); }
+.panel p { color: var(--ink-soft); }
+.panel strong { color: var(--ink); }
 
 /* ---------- Modes ---------- */
 
@@ -553,7 +458,7 @@ li + li { margin-top: 0.35em; }
    card on a tablet, three over two on a desktop, so no row has a hole. */
 .modes {
   display: grid;
-  gap: 18px;
+  gap: 16px;
 }
 @media (min-width: 640px) {
   .modes { grid-template-columns: 1fr 1fr; }
@@ -566,56 +471,36 @@ li + li { margin-top: 0.35em; }
 }
 
 .mode {
-  overflow: hidden;
+  padding: 20px 24px;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
-  box-shadow: var(--shadow-sm);
 }
 
 .mode-head {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   gap: 12px;
-  padding: 14px 18px;
-  color: #fff;
+  margin-bottom: 8px;
 }
-.mode-head h3 {
-  margin: 0;
-  font-size: 1.15rem;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-}
+.mode-head h3 { margin: 0; font-size: 1.2rem; }
 
-
+/* The player count as quiet text beside the name. */
 .mode-badge {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 46px;
-  height: 46px;
-  border: 3px solid rgba(255, 255, 255, 0.9);
-  border-radius: 50%;
-  background: rgba(0, 0, 0, 0.22);
-  font-family: var(--font-display);
+  order: 2;
+  color: var(--ink-soft);
   font-size: 0.95rem;
-  font-weight: 800;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
 }
-.mode-badge svg { width: 22px; height: 22px; }
+.mode-badge svg { display: none; }
 
-.mode > p { margin: 0; padding: 16px 18px 20px; }
-
-.mode.purple .mode-head { background: #6d28d9; }
-.mode.red .mode-head { background: #c01d3c; }
-.mode.green .mode-head { background: #2f7a1f; }
-.mode.blue .mode-head { background: #1f5fcf; }
-.mode.gold .mode-head { background: #ffc629; color: #1d1a3a; }
-.mode.gold .mode-badge { border-color: #1d1a3a; background: rgba(255, 255, 255, 0.35); }
+.mode > p { margin: 0; color: var(--ink-soft); }
 
 /* The Shield and the Jump: two plain lines under the wrestler cards. */
 .also {
   display: grid;
-  gap: 6px 32px;
+  gap: 8px 32px;
   margin-top: 24px;
   font-size: 1.05rem;
 }
@@ -627,38 +512,35 @@ li + li { margin-top: 0.35em; }
 /* A one-line note under the mode cards (the arenas and bots). */
 .note-box {
   margin-top: 28px;
-  padding: 18px 22px;
-  border-left: 6px solid var(--gold);
+  padding: 16px 20px;
   border-radius: var(--radius-sm);
   background: var(--surface-alt);
-  font-size: 1.08rem;
+  font-size: 1.05rem;
 }
 
-/* ---------- Chips and fact tiles ---------- */
+/* ---------- Chips and fact lines ---------- */
 
 .chips {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin: 18px 0 22px;
+  margin: 16px 0 24px;
   padding: 0;
   list-style: none;
 }
 .chips li {
   margin: 0;
-  padding: 6px 15px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--surface-alt);
-  font-weight: 700;
+  padding: 4px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-xs);
+  font-size: 0.95rem;
+  font-weight: 500;
 }
 
 .facts {
   display: grid;
-  gap: 14px;
-  /* 300px: six tiles sit three by two on a desktop and two by three on a
-     tablet, never a short last row. Phones get two columns (below). */
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 12px 24px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
   margin: 0;
   padding: 0;
   list-style: none;
@@ -668,27 +550,21 @@ li + li { margin-top: 0.35em; }
   align-items: center;
   gap: 12px;
   margin: 0;
-  padding: 18px 20px;
-  border: 2px solid var(--gold);
-  border-radius: var(--radius-sm);
-  background: var(--panel);
-  color: var(--on-dark);
-  font-family: var(--font-display);
-  font-size: 1.12rem;
-  font-weight: 800;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 1.08rem;
+  font-weight: 500;
 }
-.facts svg { flex: none; width: 28px; height: 28px; color: var(--gold); }
+.facts svg { flex: none; width: 22px; height: 22px; color: var(--ink-soft); }
 @media (max-width: 559px) {
-  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .facts li { gap: 8px; padding: 12px; font-size: 0.98rem; line-height: 1.25; }
-  .facts svg { width: 22px; height: 22px; }
+  .facts { grid-template-columns: 1fr; gap: 0; }
 }
 
 /* ---------- Gallery ---------- */
 
 .gallery {
   display: grid;
-  gap: 22px;
+  gap: 24px;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
 }
 .gallery figure {
@@ -697,14 +573,14 @@ li + li { margin-top: 0.35em; }
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
-  box-shadow: var(--shadow-sm);
 }
-.gallery figcaption { padding: 14px 18px 16px; color: var(--ink-soft); font-size: 0.97rem; }
+.gallery figcaption { padding: 12px 16px 16px; color: var(--ink-soft); font-size: 0.97rem; }
 .gallery figcaption strong {
   display: block;
   color: var(--ink);
   font-family: var(--font-display);
   font-size: 1.05rem;
+  font-weight: 600;
 }
 
 /* ---------- Studio facts list ---------- */
@@ -716,39 +592,34 @@ li + li { margin-top: 0.35em; }
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
-  box-shadow: var(--shadow-sm);
   overflow: hidden;
 }
 .facts-list div {
   display: grid;
-  gap: 2px 16px;
-  padding: 14px 22px;
+  gap: 4px 16px;
+  padding: 12px 20px;
 }
 .facts-list div + div { border-top: 1px solid var(--line); }
 @media (min-width: 520px) {
   .facts-list div { grid-template-columns: 9.5em 1fr; }
 }
-.facts-list dt { color: var(--ink-soft); font-weight: 600; }
-.facts-list dd { margin: 0; font-weight: 700; }
+.facts-list dt { color: var(--ink-soft); font-weight: 400; }
+.facts-list dd { margin: 0; font-weight: 500; }
 
-/* ---------- Gold callout ---------- */
+/* ---------- Closing box at the end of a page ---------- */
 
 .callout {
   display: grid;
-  gap: 18px 32px;
+  gap: 16px 32px;
   align-items: center;
-  padding: clamp(26px, 5vw, 46px);
+  padding: clamp(24px, 5vw, 44px);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
-  background:
-    repeating-conic-gradient(from 0deg at 100% 100%,
-      rgba(255, 255, 255, 0.14) 0deg 6deg, rgba(255, 255, 255, 0) 6deg 12deg),
-    linear-gradient(135deg, #ffd84d, #ffb31a);
-  color: #1d1a3a;
-  box-shadow: 0 6px 0 var(--gold-edge), var(--shadow);
+  background: var(--surface-alt);
+  color: var(--ink);
 }
 .callout h2 { margin-bottom: 0.3em; }
-.callout p { color: #3a2f1a; font-size: 1.1rem; }
-.callout a:not(.btn) { color: #1d1a3a; }
+.callout p { color: var(--ink-soft); font-size: 1.1rem; }
 .callout + .caption { margin-top: 28px; }
 @media (min-width: 820px) {
   .callout { grid-template-columns: 1fr auto; }
@@ -759,21 +630,19 @@ li + li { margin-top: 0.35em; }
 .doc {
   position: relative;
   max-width: 820px;
-  margin: -34px auto 0;
+  margin: -32px auto 0;
   padding: clamp(24px, 5vw, 52px);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
-  box-shadow: var(--shadow);
 }
 .doc h2 { margin-top: 1.8em; font-size: clamp(1.35rem, 2.6vw, 1.6rem); }
 .doc h2:first-child { margin-top: 0; }
-.doc .updated { color: var(--ink-soft); font-weight: 600; }
+.doc .updated { color: var(--ink-soft); font-weight: 500; }
 
 .summary {
   margin: 0 0 28px;
-  padding: 18px 22px;
-  border-left: 6px solid var(--gold);
+  padding: 16px 20px;
   border-radius: var(--radius-sm);
   background: var(--surface-alt);
   font-size: 1.08rem;
@@ -790,7 +659,7 @@ li + li { margin-top: 0.35em; }
 
 .faq {
   display: grid;
-  gap: 18px;
+  gap: 16px;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
 }
 .faq .card h3 { font-size: 1.15rem; }
@@ -798,20 +667,19 @@ li + li { margin-top: 0.35em; }
 .checklist { list-style: none; padding: 0; }
 .checklist li {
   position: relative;
-  padding-left: 34px;
+  padding-left: 32px;
 }
 .checklist li + li { margin-top: 0.6em; }
 .checklist li::before {
   content: "";
   position: absolute;
   left: 0;
-  top: 0.22em;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: var(--gold)
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%231d1a3a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
-    center / 16px 16px no-repeat;
+  top: 0.3em;
+  width: 20px;
+  height: 20px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%2355516e' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / 20px 20px no-repeat;
 }
 
 /* ---------- 404 ---------- */
@@ -825,11 +693,10 @@ li + li { margin-top: 0.35em; }
 .lost .big {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(5rem, 22vw, 11rem);
-  font-weight: 800;
+  font-size: clamp(5rem, 22vw, 10rem);
+  font-weight: 600;
   line-height: 0.9;
-  color: #ffe07a;
-  text-shadow: 0 6px 0 rgba(24, 10, 40, 0.3);
+  color: var(--on-dark-soft);
 }
 @media (min-width: 820px) {
   .lost { grid-template-columns: auto 1fr; gap: 56px; padding-block: 64px 24px; }
@@ -845,12 +712,11 @@ main > .section:last-child { padding-bottom: 40px; }
   flex-grow: 1;
   margin-top: 40px;
   padding-block: 44px 36px;
-  border-top: 6px solid var(--gold);
   background: var(--footer);
   color: var(--on-dark-soft);
 }
 .site-footer a { color: var(--on-dark); }
-.site-footer a:hover { color: var(--gold); }
+.site-footer a:hover { color: #fff; }
 
 .footer-grid {
   display: flex;
@@ -864,22 +730,22 @@ main > .section:last-child { padding-bottom: 40px; }
 .footer-nav ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 22px;
+  gap: 8px 24px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .footer-nav li + li { margin-top: 0; }
-.footer-nav a { font-weight: 650; }
+.footer-nav a { font-weight: 500; }
 
 .legal {
   margin: 28px 0 0;
   padding-top: 20px;
-  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
   font-size: 0.95rem;
 }
 .legal.tm {
-  margin-top: 10px;
+  margin-top: 8px;
   padding-top: 0;
   border-top: 0;
   font-size: 0.85rem;
@@ -890,29 +756,14 @@ main > .section:last-child { padding-bottom: 40px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .btn { transition: none; }
-  .device, .device .badge-icon { transform: none; }
-}
-
-/* Until the page is wide enough to leave empty margins beside the text
-   (1280px), the flecks at the left and right edges would sit right next to
-   it, so keep only the two in the empty strip above the curve. On phones
-   leave the confetti out altogether. */
-@media (max-width: 1279px) {
-  .band::before {
-    background:
-      radial-gradient(circle, rgba(255, 255, 255, 0.75) 0 2px, transparent 3px) 28% 96% / 7px 7px no-repeat,
-      radial-gradient(circle, rgba(255, 214, 77, 0.85) 0 3px, transparent 4px) 62% 97% / 9px 9px no-repeat;
-  }
-}
-@media (max-width: 600px) {
-  .band::before { display: none; }
+  .btn:active { transform: none; }
 }
 
 /* Keeps a short phrase on one line, so a card never ends on one lone word
    and a hyphenated word (S-Gun, in-app, sign-in) never splits at its hyphen. */
 .nowrap { white-space: nowrap; }
 
-/* Words left out on a phone, so a pill stays on one line. */
+/* Words left out on a phone, so a line stays short. */
 @media (max-width: 479px) {
   .wide-only { display: none; }
 }
